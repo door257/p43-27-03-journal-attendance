@@ -5,24 +5,75 @@ class Program
     // Пример: "++у+н" → 3 из 4 → 75
     static int Percent(string marks)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        int present = 0;
+        int total = 0;
+
+        for (int i = 0; i < marks.Length; i++)
+        {
+            if (marks[i] == '+')
+            {
+                present++;
+                total++;
+            }
+            else if (marks[i] == 'н')
+            {
+                total++;
+            }
+        }
+
+        if (total == 0)
+            return 100;
+
+        return (present * 100) / total;
     }
 
     // 2) Самая длинная серия пропусков: сколько 'н' подряд. Любая другая отметка серию прерывает.
     // Пример: "+нн+ннн+" → 3
     static int LongestAbsence(string marks)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        int current = 0;
+        int max = 0;
+
+        for (int i = 0; i < marks.Length; i++)
+        {
+            if (marks[i] == 'н')
+            {
+                current++;
+                if (current > max)
+                    max = current;
+            }
+            else
+            {
+                current = 0;
+            }
+        }
+
+        return max;
     }
 
     // 3) Имена студентов, у которых Percent меньше minPercent, в новом массиве, в порядке списка.
     //    Размер массива сначала посчитайте (как в Задании 8 про высокий балл на РО 4.2).
     static string[] AtRisk(Attendance[] list, int minPercent)
     {
-        // TODO: напишите решение здесь
-        return new string[0];
+        int count = 0;
+        for (int i = 0; i < list.Length; i++)
+        {
+            if (Percent(list[i].Marks) < minPercent)
+                count++;
+        }
+
+        string[] result = new string[count];
+        int index = 0;
+        for (int i = 0; i < list.Length; i++)
+        {
+            if (Percent(list[i].Marks) < minPercent)
+            {
+                result[index] = list[i].Name;
+                index++;
+            }
+        }
+
+        return result;
     }
 
     static void Main()
